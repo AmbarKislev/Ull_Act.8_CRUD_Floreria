@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Clientes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; color: #333; }
+        h1 { color: #0056b3; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #e9ecef; color: #495057; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        tr:hover { background-color: #e2e6ea; }
+        .btn { margin: 3px; padding: 8px 12px; text-decoration: none; border-radius: 4px; font-size: 0.9em; transition: background-color 0.3s ease; }
+        .editar { background-color: #007BFF; color: white; }
+        .editar:hover { background-color: #0056b3; }
+        .borrar { background-color: #DC3545; color: white; }
+        .borrar:hover { background-color: #c82333; }
+        .agregar { background-color: #28A745; color: white; display: inline-block; margin: 20px 0; padding: 12px 20px; text-decoration: none; border-radius: 5px; font-size: 1em; transition: background-color 0.3s ease; }
+        .agregar:hover { background-color: #218838; }
+        .no-records { text-align: center; font-style: italic; color: #666; padding: 15px; }
+    </style>
+</head>
+<body>
+    <h1>Listado de Clientes</h1>
+    <a href="{% url 'agregar_cliente' %}" class="btn agregar">Agregar Cliente</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Dirección</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cliente in clientes %}
+            <tr>
+                <td>{{ cliente.nombre }}</td>
+                <td>{{ cliente.apellido }}</td>
+                <td>{{ cliente.telefono }}</td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ cliente.direccion }}</td>
+                <td>
+                    <a href="{% url 'editar_cliente' cliente.id %}" class="btn editar">Editar</a>
+                    <a href="{% url 'borrar_cliente' cliente.id %}" class="btn borrar">Borrar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="no-records">No hay clientes registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
